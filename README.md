@@ -18,6 +18,16 @@ The web app is 100% static (all logic runs in the browser, data is saved in `loc
 
 > Each visitor's planner data is stored in their own browser; it does not sync between devices.
 
+## Installing as a Standalone App (works offline)
+
+Whatsit is a Progressive Web App (`web/manifest.webmanifest` + `web/sw.js`).
+
+- **Windows / Mac (Chrome or Edge):** open https://cryoaster.github.io/whatsit/web/ → click the **Install** icon at the right end of the address bar (or menu **⋮ → Cast, save and share → Install page as app**). It gets its own window, Start-menu / desktop icon, and opens offline.
+- **Android (Chrome):** menu **⋮ → Add to Home screen / Install app**.
+- **iPhone / iPad (Safari):** **Share → Add to Home Screen**.
+
+After changing files, bump `CACHE_VERSION` in `web/sw.js` so installed copies pick up the update.
+
 ## Custom JavaScript Data Structures (`web/dsa.js`)
 
 | # | Feature | Custom Class | Core Algorithm | Time Complexity |
