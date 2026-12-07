@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whatsit — Student Desk Planner</title>
+  <link rel="icon" type="image/png" href="./assets/whatsit-logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle Notebook Desk Grain & Light Ruled Backdrop -->
+  <div class="moss-canvas" aria-hidden="true">
+    <div class="moss-grain"></div>
+    <div class="desk-margin-doodles">
+      <!-- Quiet background margin coil (top-left) -->
+      <svg class="bg-doodle bg-doodle-coil" viewBox="0 0 64 140" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10c18 2 26 16 14 26-10 8-22 2-18-8 4-9 22-6 26 8 4 14-14 28-24 20-9-7 4-20 18-12 14 8 16 26 2 34-12 7-20-3-14-11 6-8 22-2 22 14 0 14-12 24-22 28"/>
+      </svg>
+      <!-- Quiet background margin star (bottom-right) -->
+      <svg class="bg-doodle bg-doodle-star" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M48 10 54 36 80 24 62 46 86 58 58 60 66 86 46 66 28 84 36 58 12 52 36 42 22 18 44 34Z"/>
+      </svg>
+    </div>
+    <div id="firefly-layer" class="firefly-layer"></div>
+  </div>
+
+  <!-- Hand-Drawn Ink Scribble Pop Layer for Task Completions -->
+  <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================
+       ONBOARDING FLOW
+       Step 1: Sign In -> Step 2: Class Schedule -> Step 3: Launch
+       ========================================================= -->
+  <section id="onboarding-shell" class="onboarding-shell hidden">
+    <div class="onboarding-topbar">
+      <div class="brand-lockup">
+        <img src="./assets/whatsit-logo.png" alt="Whatsit mascot" class="brand-mark-img" />
+        <span class="brand-wordmark">Whatsit</span>
+      </div>
+      <button id="onboarding-theme-btn" class="icon-btn" title="Switch Dark / Light Theme" aria-label="Toggle Theme">
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- STEP 1: SIGN IN & STUDENT PROFILING -->
+    <div id="step-signin" class="onboard-card onboard-split surface-panel paper-dot notebook-punched hidden">
+      <div class="onboard-left-col">
+        <div class="onboard-mascot-stage scrapbook-scrap">
+          <span class="tape-strip tape-top-left" aria-hidden="true"></span>
+          <span class="tape-strip tape-bottom-right" aria-hidden="true"></span>
+          <!-- Hand-drawn sketchy border frame -->
+          <svg class="hand-frame-svg" viewBox="0 0 300 320" preserveAspectRatio="none" aria-hidden="true">
+            <path class="draw-stroke" d="M14 16 C 92 10, 210 12, 286 15 C 290 102, 289 224, 285 304 C 204 310, 96 308, 15 305 C 10 220, 12 104, 14 16 Z"/>
+          </svg>
+          <!-- Playful drawn ink starburst beside Whatsit -->
+          <svg class="doodle-accent doodle-star-tr" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <path class="draw-stroke draw-delay-2" d="M30 6 33 22 49 14 38 27 54 33 37 36 44 51 31 40 21 53 24 37 8 34 23 27 14 13 27 23Z"/>
+          </svg>
+          <img src="./assets/whatsit-wave.png" alt="Whatsit waving hello" class="mascot-hero-img mascot-wave" />
+          <div class="mascot-shadow" aria-hidden="true"></div>
+          <div class="mascot-tag">Whatsit desk companion</div>
+        </div>
+
+        <!-- Live Student ID Scrapbook Preview -->
+        <div id="signin-id-preview" class="student-id-preview paper-ruled">
+          <div class="id-preview-head">
+            <span class="id-preview-tag">Student Profile Card</span>
+            <span id="preview-student-number" class="id-preview-num tabular">ID: —</span>
+          </div>
+          <div class="id-preview-body">
+            <div id="preview-avatar" class="avatar avatar-lg"></div>
+            <div class="id-preview-info">
+              <strong id="preview-name">Your Name</strong>
+              <span id="preview-program-year">Program &amp; Year Level</span>
+              <span id="preview-email" class="id-preview-email">No email added</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="onboard-copy-col">
+        <div class="step-indicator" aria-label="Step 1 of 3">
+          <span class="step-dot active"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+        </div>
+
+        <p class="eyebrow-meta">Step 1 of 3 · Student Profiling</p>
+        <h1 class="onboard-title">
+          Let <span class="scribble-word">Whatsit
+            <svg class="scribble-underline" viewBox="0 0 180 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path class="draw-stroke draw-delay-1" d="M3 13 C 42 5, 118 4, 176 11 M 12 16 C 64 10, 128 10, 168 15"/>
+            </svg>
+          </span> know you first
+        </h1>
+        <p class="onboard-subtitle">
+          Complete your student profile with your personal info, student number, and a photo—or choose a cute animal figure if you don’t have a picture handy.
+        </p>
+
+        <form id="signin-form" class="signin-form profile-form">
+          <div class="profile-section-label">1. Personal info</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signin-name">Full name <span class="req-mark">*</span></label>
+              <input
+                id="signin-name"
+                type="text"
+                placeholder="e.g. Alex Rivera"
+                autocomplete="name"
+                maxlength="50"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="signin-student-number">2. Student number <span class="req-mark">*</span></label>
+              <input
+                id="signin-student-number"
+                type="text"
+                placeholder="e.g. 2026-00142"
+                autocomplete="off"
+                maxlength="30"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signin-program">Program / Course</label>
+              <input
+                id="signin-program"
+                type="text"
+                placeholder="e.g. BS Computer Science"
+                maxlength="60"
+              />
+            </div>
+            <div class="form-group">
+              <label for="signin-year">Year level</label>
+              <select id="signin-year">
+                <option value="">Select year level</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+                <option value="5th Year">5th Year</option>
+                <option value="Graduate">Graduate</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signin-email">Email</label>
+              <input
+                id="signin-email"
+                type="email"
+                placeholder="student@university.edu"
+                maxlength="80"
+              />
+            </div>
+            <div class="form-group">
+              <label for="signin-bio">Study note / motto</label>
+              <input
+                id="signin-bio"
+                type="text"
+                placeholder="e.g. Aiming for Dean's List"
+                maxlength="80"
+              />
+            </div>
+          </div>
+
+          <div class="profile-section-label">3. Photo or animal figure</div>
+          <div class="avatar-picker-box">
+            <div class="avatar-mode-tabs" role="tablist" aria-label="Avatar source">
+              <button type="button" id="signin-mode-animal" class="avatar-mode-tab active" data-mode="animal">Animal figure</button>
+              <button type="button" id="signin-mode-photo" class="avatar-mode-tab" data-mode="photo">Upload photo</button>
+            </div>
+
+            <div id="signin-animal-panel" class="avatar-animal-panel">
+              <div class="avatar-helper-text">No photo to upload? Pick an animal figure for your profile:</div>
+              <div id="signin-animal-grid" class="animal-grid"></div>
+            </div>
+
+            <div id="signin-photo-panel" class="avatar-photo-panel hidden">
+              <input id="signin-photo-input" type="file" accept="image/*" class="sr-only" />
+              <div class="photo-upload-row">
+                <div id="signin-photo-thumb" class="avatar avatar-md"></div>
+                <div class="photo-upload-meta">
+                  <div id="signin-photo-status" class="photo-status-text">Choose a JPG, PNG, or WebP picture from your device.</div>
+                  <div class="photo-upload-actions">
+                    <label for="signin-photo-input" class="btn btn-secondary btn-xs">Choose photo</label>
+                    <button type="button" id="signin-photo-clear" class="btn btn-ghost btn-xs hidden">Remove photo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">
+            <span>Save profile &amp; continue</span>
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <div class="onboard-capabilities">
+          <span>Deadline triage</span>
+          <span>Overlap guard</span>
+          <span>Code lookup</span>
+          <span>Subject roadmap</span>
+          <span>Someday list</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: CLASS SCHEDULE SETUP -->
+    <div id="step-schedule" class="onboard-card onboard-card-wide surface-panel paper-grid notebook-punched hidden">
+      <div class="setup-header-row">
+        <div class="setup-header-copy">
+          <div class="step-indicator" aria-label="Step 2 of 3">
+            <span class="step-dot done"></span>
+            <span class="step-dot active"></span>
+            <span class="step-dot"></span>
+          </div>
+          <p class="eyebrow-meta">Step 2 of 3 · Term schedule</p>
+          <h1 class="onboard-title">
+            Add your class schedule,
+            <span class="scribble-word accent-ink">
+              <span id="setup-student-name">Student</span>
+              <svg class="scribble-underline" viewBox="0 0 180 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path class="draw-stroke draw-delay-1" d="M4 12 C 56 6, 124 7, 175 13"/>
+              </svg>
+            </span>
+          </h1>
+          <p class="onboard-subtitle">
+            Enter your semester and class times so Whatsit guards your calendar against overlapping study blocks. You can also skip this and add classes later.
+          </p>
+          <div id="setup-profile-pill" class="onboard-profile-pill"></div>
+        </div>
+        <div class="setup-mascot-corner scrapbook-mini">
+          <span class="tape-strip tape-top-center" aria-hidden="true"></span>
+          <img src="./assets/whatsit-think.png" alt="Whatsit checking your schedule" class="mascot-corner-img" />
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-form-panel">
+          <div class="form-group">
+            <label for="setup-semester">Semester</label>
+            <input id="setup-semester" type="text" placeholder="1st Semester 2026-2027" />
+          </div>
+
+          <form id="setup-class-form" class="mini-form paper-ruled">
+            <div class="mini-form-title">Add a subject and time block</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="setup-class-title">Subject name</label>
+                <input id="setup-class-title" type="text" placeholder="Differential Equations" required />
+              </div>
+              <div class="form-group">
+                <label for="setup-class-code">Subject code</label>
+                <input id="setup-class-code" type="text" placeholder="MATH202" />
+              </div>
+            </div>
+            <div class="form-row form-row-3">
+              <div class="form-group">
+                <label for="setup-class-day">Day</label>
+                <select id="setup-class-day">
+                  <option>Monday</option>
+                  <option>Tuesday</option>
+                  <option>Wednesday</option>
+                  <option>Thursday</option>
+                  <option>Friday</option>
+                  <option>Saturday</option>
+                  <option>Sunday</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="setup-class-start">Start</label>
+                <input id="setup-class-start" type="time" value="09:00" required />
+              </div>
+              <div class="form-group">
+                <label for="setup-class-end">End</label>
+                <input id="setup-class-end" type="time" value="10:30" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="setup-class-room">Room or note</label>
+                <input id="setup-class-room" type="text" placeholder="Room ENG-204" />
+              </div>
+              <div class="form-group align-end">
+                <button type="submit" class="btn btn-secondary btn-full">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                  <span>Add class</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="setup-preview-panel paper-ruled">
+          <div class="panel-header-inline">
+            <h3>Your classes <span class="mono-count">(<span id="setup-class-count">0</span>)</span></h3>
+            <button id="setup-load-samples" type="button" class="btn btn-ghost btn-xs">Load sample classes</button>
+          </div>
+          <div id="setup-class-list" class="setup-class-list">
+            <div class="empty-mini">No classes added yet. Add one on the left or skip for now.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-actions">
+        <button id="setup-skip-btn" type="button" class="btn btn-ghost">
+          Skip for now
+        </button>
+        <button id="setup-continue-btn" type="button" class="btn btn-primary btn-lg">
+          <span>Save and continue</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3: READY LAUNCH SCREEN (Taped Scrapbook Launch Card) -->
+    <div id="step-ready" class="ready-stage hidden">
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+      <div class="ready-card surface-panel paper-dot">
+        <span class="tape-strip tape-top-left" aria-hidden="true"></span>
+        <span class="tape-strip tape-top-right" aria-hidden="true"></span>
+
+        <div class="step-indicator" aria-label="Step 3 of 3">
+          <span class="step-dot done"></span>
+          <span class="step-dot done"></span>
+          <span class="step-dot active"></span>
+        </div>
+
+        <div class="ready-mascot-stage">
+          <!-- Hand-drawn loop doodle framing winking Whatsit -->
+          <svg class="ready-doodle-ring" viewBox="0 0 280 210" fill="none" aria-hidden="true">
+            <path class="draw-stroke" d="M36 108 C 28 42, 92 14, 152 18 C 218 22, 260 66, 248 124 C 236 178, 174 196, 110 192 C 52 188, 22 148, 34 94"/>
+            <path class="draw-stroke draw-delay-2" d="M234 28 L 240 44 L 254 36 L 243 49 L 257 57 L 240 56 L 236 70 L 232 55 L 218 57 L 229 46 Z"/>
+          </svg>
+          <img src="./assets/whatsit-wink.png" alt="Whatsit winking and ready" class="mascot-ready-img" />
+          <div class="mascot-shadow" aria-hidden="true"></div>
+        </div>
+
+        <p class="eyebrow-meta">Step 3 of 3 · Desk ready</p>
+        <h1 class="ready-title">
+          You’re all set,
+          <span class="scribble-word accent-ink">
+            <span id="ready-student-name">Student</span>
+            <svg class="scribble-underline" viewBox="0 0 180 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path class="draw-stroke draw-delay-1" d="M3 12 C 52 5, 128 6, 176 12 M 14 16 C 68 11, 134 11, 166 15"/>
+            </svg>
+          </span>
+        </h1>
+        <p class="ready-sub" id="ready-subtext">
+          Your priorities, weekly schedule, and subject roadmap are lined up and ready for the semester.
+        </p>
+
+        <div id="ready-profile-badge" class="ready-profile-badge"></div>
+
+        <button id="begin-journey-btn" class="btn btn-primary btn-xl">
+          <span>Begin</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN WORKSPACE (TOP BAR + NOTEBOOK VIEWS + FLOATING BOTTOM DOCK)
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Bar -->
+    <header class="floating-topbar surface-panel">
+      <div class="topbar-brand" onclick="switchView('overview')" role="button" tabindex="0">
+        <img src="./assets/whatsit-logo.png" alt="Whatsit" class="brand-logo-img" />
+        <div class="brand-text-stack">
+          <div class="brand-name">Whatsit</div>
+          <div class="brand-sub" id="topbar-semester">Current semester</div>
+        </div>
+      </div>
+
+      <!-- Quick Assignment Code Search -->
+      <form id="global-hash-form" class="quick-search">
+        <svg class="ui-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="global-hash-input" type="text" placeholder="Search code (e.g. DSA-Project)" />
+        <button type="submit" class="btn btn-secondary btn-xs">Find</button>
+      </form>
+
+      <div class="topbar-actions">
+        <!-- 25-Min Focus Timer -->
+        <button id="focus-timer-btn" class="timer-pill" title="Click to start or pause a 25-minute focus timer. Double-click to reset.">
+          <span class="timer-dot" id="timer-dot"></span>
+          <span id="timer-display" class="tabular">25:00</span>
+          <span class="timer-label" id="timer-label">Focus</span>
+        </button>
+
+        <!-- Undo Action -->
+        <button id="topbar-undo-btn" class="btn btn-secondary btn-sm" title="Restore the most recently completed or deleted task">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+          <span>Undo</span>
+          <span id="topbar-undo-count" class="keycap-count tabular">0</span>
+        </button>
+
+        <!-- Theme Switcher -->
+        <button id="theme-toggle-btn" class="icon-btn" title="Switch Dark / Light Theme" aria-label="Toggle Theme">
+          <span class="theme-icon" aria-hidden="true">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+        </button>
+
+        <!-- Student Profile Menu -->
+        <div class="profile-menu-wrap">
+          <button id="profile-menu-btn" class="profile-chip" aria-expanded="false">
+            <span class="avatar" id="topbar-avatar">W</span>
+            <span class="profile-chip-name" id="topbar-name">Student</span>
+            <svg class="ui-icon caret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="profile-dropdown" class="profile-dropdown surface-panel hidden">
+            <div class="dropdown-header dropdown-header-profile">
+              <div id="dropdown-avatar" class="avatar avatar-md">W</div>
+              <div class="dropdown-header-text">
+                <strong id="dropdown-name">Student</strong>
+                <span id="dropdown-student-number" class="tabular">ID: —</span>
+                <span id="dropdown-personal-meta"></span>
+                <span id="dropdown-semester">Current semester</span>
+              </div>
+            </div>
+            <button id="dropdown-profile-btn" class="dropdown-item">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+              <span>Profile &amp; avatar</span>
+            </button>
+            <button id="dropdown-classes-btn" class="dropdown-item">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Manage class schedule</span>
+            </button>
+            <button id="reset-demo-btn" class="dropdown-item">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Restore starter data</span>
+            </button>
+            <button id="open-inspector-btn" class="dropdown-item dropdown-subtle">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8.5-12-5 16"/></svg>
+              <span>Presenter view</span>
+              <kbd class="keycap-mini">Ctrl+Shift+D</kbd>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button id="logout-btn" class="dropdown-item dropdown-danger">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+              <span>Log out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="content-area">
+
+      <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+      <section id="view-overview" class="view-section active">
+        <div class="study-brief surface-panel paper-dot notebook-punched stagger-item">
+          <div class="brief-copy">
+            <div class="eyebrow-meta" id="banner-semester">Current semester</div>
+            <h1 class="banner-heading">
+              <span class="scribble-word">
+                <span id="banner-name">Student</span>’s
+                <svg class="scribble-underline" viewBox="0 0 180 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="draw-stroke" d="M3 12 C 48 5, 126 5, 176 12 M 16 16 C 72 11, 130 11, 166 15"/>
+                </svg>
+              </span>
+              study desk
+            </h1>
+            <p class="banner-desc" id="banner-desc">
+              Tasks are ranked automatically by deadline and effort so larger projects surface before they get urgent.
+            </p>
+            <div id="overview-profile-strip" class="overview-profile-strip"></div>
+            <div class="banner-quick-actions">
+              <button class="btn btn-primary btn-sm" data-jump="triage">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                <span>New task</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" data-jump="scheduler">Plan study time</button>
+              <button class="btn btn-ghost btn-sm hidden" id="banner-add-classes-cta" data-jump="classes">Add class schedule</button>
+            </div>
+          </div>
+
+          <!-- Taped Scrapbook Whatsit Companion (Interactive Mood + Doodle) -->
+          <div class="brief-mascot-dock scrapbook-scrap" id="dashboard-mascot-wrap" title="Click Whatsit to switch mood">
+            <span class="tape-strip tape-top-center" aria-hidden="true"></span>
+            <svg class="hand-frame-svg" viewBox="0 0 200 180" preserveAspectRatio="none" aria-hidden="true">
+              <path class="draw-stroke" d="M8 10 C 66 5, 138 6, 192 9 C 195 62, 194 124, 191 171 C 132 175, 64 174, 9 170 C 5 118, 6 60, 8 10 Z"/>
+            </svg>
+            <div id="mascot-mood-doodle" class="mascot-mood-doodle" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none">
+                <path class="draw-stroke" d="M10 28 C 14 14, 24 10, 34 14 M 18 34 C 22 24, 30 22, 36 24"/>
+              </svg>
+            </div>
+            <img id="dashboard-mascot-img" src="./assets/whatsit-wave.png" alt="Whatsit companion" class="dashboard-mascot-img" />
+            <div class="mascot-shadow mascot-shadow-sm" aria-hidden="true"></div>
+            <span id="dashboard-mascot-caption" class="mascot-caption">Ready when you are</span>
+          </div>
+
+          <!-- Progress Ring + Taped Focus First Note -->
+          <div class="banner-right-cluster">
+            <div class="progress-ring-card">
+              <svg class="ring-svg" viewBox="0 0 100 100">
+                <circle class="ring-sketch-outer" cx="50" cy="50" r="46"></circle>
+                <circle class="ring-track" cx="50" cy="50" r="40"></circle>
+                <circle class="ring-fill" id="overview-progress-ring" cx="50" cy="50" r="40"></circle>
+              </svg>
+              <div class="ring-center">
+                <strong id="ring-percent" class="tabular">0%</strong>
+                <span>Passed</span>
+              </div>
+            </div>
+
+            <div class="banner-upnext pinned-note paper-ruled" id="overview-top-card">
+              <!-- Populated with #1 most urgent task -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Student KPI Strip (Notebook Index Cards with Hover Scribble Underline) -->
+        <div class="kpi-grid stagger-item">
+          <div class="kpi-card surface-panel paper-dot" data-jump="triage" role="button" tabindex="0">
+            <div class="kpi-label">Active tasks</div>
+            <div class="kpi-value-wrap">
+              <div class="kpi-value tabular" id="kpi-heap-size">0</div>
+              <svg class="kpi-scribble" viewBox="0 0 80 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 8 C 24 3, 56 3, 78 9"/>
+              </svg>
+            </div>
+            <div class="kpi-meta">Ranked by urgency</div>
+          </div>
+          <div class="kpi-card surface-panel paper-dot" data-jump="triage" role="button" tabindex="0">
+            <div class="kpi-label">Undo history</div>
+            <div class="kpi-value-wrap">
+              <div class="kpi-value tabular" id="kpi-undo-size">0</div>
+              <svg class="kpi-scribble" viewBox="0 0 80 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 9 C 28 3, 54 4, 78 8"/>
+              </svg>
+            </div>
+            <div class="kpi-meta">Available to restore</div>
+          </div>
+          <div class="kpi-card surface-panel paper-dot" data-jump="scheduler" role="button" tabindex="0">
+            <div class="kpi-label">Weekly sessions</div>
+            <div class="kpi-value-wrap">
+              <div class="kpi-value tabular" id="kpi-sched-size">0</div>
+              <svg class="kpi-scribble" viewBox="0 0 80 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 8 C 26 2, 52 4, 77 9"/>
+              </svg>
+            </div>
+            <div class="kpi-meta">Classes and study blocks</div>
+          </div>
+          <div class="kpi-card surface-panel paper-dot" data-jump="roadmap" role="button" tabindex="0">
+            <div class="kpi-label">Subjects passed</div>
+            <div class="kpi-value-wrap">
+              <div class="kpi-value tabular" id="kpi-curr-progress">0/0</div>
+              <svg class="kpi-scribble" viewBox="0 0 80 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 8 C 26 3, 54 3, 78 8"/>
+              </svg>
+            </div>
+            <div class="kpi-meta">Degree progression</div>
+          </div>
+        </div>
+
+        <!-- Overview Two-Column Dashboard -->
+        <div class="dashboard-grid-2 stagger-item">
+          <div class="panel-card surface-panel paper-ruled">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Up next</h2>
+                <p class="panel-sub">Heavier assignments move forward early so nothing catches you off guard</p>
+              </div>
+              <button class="btn btn-ghost btn-xs" data-jump="triage">View all</button>
+            </div>
+            <div id="overview-triage-list" class="task-list"></div>
+          </div>
+
+          <div class="stack-col">
+            <div class="panel-card surface-panel paper-grid">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">This week’s schedule</h2>
+                  <p class="panel-sub">Upcoming classes and planned study blocks</p>
+                </div>
+                <button class="btn btn-ghost btn-xs" data-jump="scheduler">Open planner</button>
+              </div>
+              <div id="overview-schedule-list" class="compact-list"></div>
+            </div>
+
+            <div class="panel-card surface-panel paper-ruled">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Someday list</h2>
+                  <p class="panel-sub">Small errands saved for spare time</p>
+                </div>
+                <button class="btn btn-secondary btn-xs" id="overview-dequeue-btn">Pick next</button>
+              </div>
+              <div id="overview-backlog-list" class="compact-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: UP NEXT (DEADLINES & UNDO) ==================== -->
+      <section id="view-triage" class="view-section">
+        <div class="dashboard-grid-asymmetric">
+          <div class="panel-card surface-panel paper-ruled notebook-punched stagger-item">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Up next</h2>
+                <p class="panel-sub">Assignments arrange themselves automatically by deadline and effort</p>
+              </div>
+              <button id="extract-top-btn" class="btn btn-primary btn-sm">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Finish top task</span>
+              </button>
+            </div>
+            <div id="triage-list" class="task-list"></div>
+          </div>
+
+          <div class="stack-col stagger-item">
+            <div class="panel-card surface-panel paper-dot">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Add assignment</h2>
+                  <p class="panel-sub">Give it a short code for instant retrieval in Quick Search</p>
+                </div>
+              </div>
+              <form id="add-assignment-form" class="stacked-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="asgn-code">Short code</label>
+                    <input id="asgn-code" type="text" placeholder="CALC-Midterm" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="asgn-subject">Subject</label>
+                    <input id="asgn-subject" type="text" placeholder="Calculus 2" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="asgn-title">Assignment title</label>
+                  <input id="asgn-title" type="text" placeholder="60-Page Research Paper" required />
+                </div>
+                <div class="form-group">
+                  <label for="asgn-instructions">Instructions and notes</label>
+                  <textarea id="asgn-instructions" rows="2" placeholder="Rubric notes, requirements, or submission links"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="asgn-days">Days until due</label>
+                    <input id="asgn-days" type="number" min="0" max="120" value="5" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="asgn-weight">Effort: <span id="asgn-weight-val" class="tabular">7</span>/10</label>
+                    <input id="asgn-weight" type="range" min="1" max="10" value="7" />
+                  </div>
+                </div>
+                <div class="priority-preview-row">
+                  <span>Estimated priority</span>
+                  <span id="asgn-urgency-preview" class="urgency-badge urg-HIGH">Due soon</span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Add to list</button>
+              </form>
+            </div>
+
+            <!-- Recently Removed (Undo) -->
+            <div class="panel-card surface-panel paper-ruled">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Recently removed</h2>
+                  <p class="panel-sub">Bring back a completed or deleted assignment anytime</p>
+                </div>
+                <button id="triage-undo-btn" class="btn btn-secondary btn-sm">Undo last</button>
+              </div>
+              <div id="undo-stack-visual" class="stack-visual"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: STUDY PLANNER ==================== -->
+      <section id="view-scheduler" class="view-section">
+        <div id="conflict-alert-banner" class="conflict-banner hidden">
+          <div class="conflict-banner-head">
+            <div class="conflict-title-wrap">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4m0 4h.01"/></svg>
+              <strong>Time conflict detected</strong>
+            </div>
+            <button id="close-conflict-banner" class="btn btn-ghost btn-xs">Dismiss</button>
+          </div>
+          <p id="conflict-banner-msg"></p>
+        </div>
+
+        <div class="dashboard-grid-asymmetric">
+          <div class="panel-card surface-panel paper-grid notebook-punched stagger-item">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Weekly schedule</h2>
+                <p class="panel-sub">Classes and study sessions sorted by day and start time</p>
+              </div>
+              <button id="sched-load-samples-btn" class="btn btn-ghost btn-xs">Load sample classes</button>
+            </div>
+            <div id="weekly-timeline" class="weekly-timeline"></div>
+          </div>
+
+          <div class="panel-card surface-panel paper-dot stagger-item">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Plan a study session</h2>
+                <p class="panel-sub">Whatsit checks for clashes against existing classes and sessions</p>
+              </div>
+            </div>
+            <form id="add-study-form" class="stacked-form">
+              <div class="form-group">
+                <label for="study-title">Session topic</label>
+                <input id="study-title" type="text" placeholder="3-Hour Differential Equations Review" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="study-subject">Subject</label>
+                  <input id="study-subject" type="text" placeholder="MATH202" />
+                </div>
+                <div class="form-group">
+                  <label for="study-day">Day</label>
+                  <select id="study-day">
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="study-start">Start</label>
+                  <input id="study-start" type="time" value="13:30" required />
+                </div>
+                <div class="form-group">
+                  <label for="study-end">End</label>
+                  <input id="study-end" type="time" value="16:30" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="study-note">Location or goal</label>
+                <input id="study-note" type="text" placeholder="Library 3rd Floor" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Add study block</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: CLASS SCHEDULE ==================== -->
+      <section id="view-classes" class="view-section">
+        <div class="dashboard-grid-asymmetric">
+          <div class="panel-card surface-panel paper-grid notebook-punched stagger-item">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Class schedule</h2>
+                <p class="panel-sub">Your semester lectures and lab hours in one register</p>
+              </div>
+              <button id="classes-load-samples-btn" class="btn btn-ghost btn-xs">Load sample classes</button>
+            </div>
+            <form id="semester-update-form" class="inline-bar-form">
+              <label for="manage-semester-input">Semester</label>
+              <input id="manage-semester-input" type="text" placeholder="1st Semester 2026-2027" />
+              <button type="submit" class="btn btn-secondary btn-sm">Save</button>
+            </form>
+            <div id="enrolled-classes-list" class="classes-grid"></div>
+          </div>
+
+          <div class="panel-card surface-panel paper-dot stagger-item">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Add a class</h2>
+                <p class="panel-sub">Classes protect those hours from overlapping study plans</p>
+              </div>
+            </div>
+            <form id="add-class-form" class="stacked-form">
+              <div class="form-group">
+                <label for="cls-title">Subject name</label>
+                <input id="cls-title" type="text" placeholder="Data Structures & Algorithms" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cls-code">Course code</label>
+                  <input id="cls-code" type="text" placeholder="CS201" />
+                </div>
+                <div class="form-group">
+                  <label for="cls-day">Day</label>
+                  <select id="cls-day">
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cls-start">Start</label>
+                  <input id="cls-start" type="time" value="09:00" required />
+                </div>
+                <div class="form-group">
+                  <label for="cls-end">End</label>
+                  <input id="cls-end" type="time" value="10:30" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cls-room">Room or instructor</label>
+                <input id="cls-room" type="text" placeholder="Room CS-302" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Save class</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: QUICK SEARCH ==================== -->
+      <section id="view-lookup" class="view-section">
+        <div class="panel-card surface-panel paper-ruled notebook-punched lookup-centered stagger-item">
+          <div class="lookup-header-split">
+            <div>
+              <h2 class="panel-title">Quick assignment search</h2>
+              <p class="panel-sub">Enter an assignment code to open its full instructions and due date immediately</p>
+            </div>
+            <div class="scrapbook-mini">
+              <span class="tape-strip tape-top-center" aria-hidden="true"></span>
+              <img src="./assets/whatsit-think.png" alt="Whatsit searching" class="lookup-mascot-img" />
+            </div>
+          </div>
+
+          <form id="lookup-page-form" class="lookup-search-box">
+            <input id="lookup-page-input" type="text" placeholder="Enter code (DSA-Project, ENG-Paper, ETH-Post)" required />
+            <button type="submit" class="btn btn-primary">Find assignment</button>
+          </form>
+
+          <div class="quick-code-section">
+            <span class="mini-label">Saved codes</span>
+            <div class="quick-code-chips" id="quick-code-chips"></div>
+          </div>
+
+          <div id="lookup-result-card" class="lookup-result-card pinned-note">
+            <div class="empty-mini">Select a code above or type one to inspect its details.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: SUBJECT ROADMAP ==================== -->
+      <section id="view-roadmap" class="view-section">
+        <div class="panel-card surface-panel paper-grid notebook-punched stagger-item">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Subject roadmap</h2>
+              <p class="panel-sub">Click any course card to mark it passed and unlock the subjects that depend on it</p>
+            </div>
+          </div>
+
+          <div class="topo-sequence-bar">
+            <span class="topo-label">Recommended order</span>
+            <div id="topo-sequence-chips" class="topo-chips"></div>
+          </div>
+
+          <div id="dag-roadmap-tiers" class="dag-tiers"></div>
+        </div>
+
+        <div class="dashboard-grid-2 mt-20 stagger-item">
+          <div class="panel-card surface-panel paper-dot">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Add a subject</h2>
+                <p class="panel-sub">Place a new course on your roadmap</p>
+              </div>
+            </div>
+            <form id="add-course-form" class="inline-grid-form">
+              <input id="course-code" type="text" placeholder="CS401" required />
+              <input id="course-name" type="text" placeholder="Operating Systems" required />
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+          </div>
+
+          <div class="panel-card surface-panel paper-dot">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Connect a prerequisite</h2>
+                <p class="panel-sub">Select which subject must be passed before another</p>
+              </div>
+            </div>
+            <form id="add-edge-form" class="inline-grid-form">
+              <select id="edge-from" required></select>
+              <select id="edge-to" required></select>
+              <button type="submit" class="btn btn-secondary">Connect</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 7: SOMEDAY LIST ==================== -->
+      <section id="view-backlog" class="view-section">
+        <div class="dashboard-grid-asymmetric">
+          <div class="panel-card surface-panel paper-ruled notebook-punched stagger-item">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Someday list</h2>
+                <p class="panel-sub">Park low-priority errands out of the way and take the next one when you have time</p>
+              </div>
+              <button id="backlog-dequeue-btn" class="btn btn-primary btn-sm">Pick next task</button>
+            </div>
+            <div id="backlog-queue-visual" class="queue-visual"></div>
+          </div>
+
+          <div class="panel-card surface-panel paper-dot stagger-item">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Save for someday</h2>
+                <p class="panel-sub">Keep small chores off your priority board until later</p>
+              </div>
+            </div>
+            <form id="add-backlog-form" class="stacked-form">
+              <div class="form-group">
+                <label for="backlog-title">Task</label>
+                <input id="backlog-title" type="text" placeholder="Clean up Google Drive folders" required />
+              </div>
+              <div class="form-group">
+                <label for="backlog-cat">Category</label>
+                <select id="backlog-cat">
+                  <option>Workspace</option>
+                  <option>Digital</option>
+                  <option>Study Prep</option>
+                  <option>Personal</option>
+                  <option>General</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Add to someday</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         FLOATING BOTANICAL NAVIGATION DOCK (With Drawn Scribble Active Mark)
+         ========================================================= -->
+    <nav class="floating-dock surface-panel" aria-label="Main Navigation">
+      <button class="dock-item active" data-view="overview" data-tip="Overview">
+        <span class="dock-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        </span>
+        <span class="dock-label">Home</span>
+        <svg class="dock-squiggle" viewBox="0 0 36 8" fill="none" aria-hidden="true"><path d="M2 5 C 8 2, 13 7, 19 4 C 24 2, 29 6, 34 3"/></svg>
+      </button>
+      <button class="dock-item" data-view="triage" data-tip="Up Next Tasks">
+        <span class="dock-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <span class="dock-label">Up next</span>
+        <span class="dock-badge tabular" id="nav-heap-count">0</span>
+        <svg class="dock-squiggle" viewBox="0 0 36 8" fill="none" aria-hidden="true"><path d="M2 5 C 8 2, 13 7, 19 4 C 24 2, 29 6, 34 3"/></svg>
+      </button>
+      <button class="dock-item" data-view="scheduler" data-tip="Study Planner">
+        <span class="dock-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <span class="dock-label">Planner</span>
+        <svg class="dock-squiggle" viewBox="0 0 36 8" fill="none" aria-hidden="true"><path d="M2 5 C 8 2, 13 7, 19 4 C 24 2, 29 6, 34 3"/></svg>
+      </button>
+      <button class="dock-item" data-view="classes" data-tip="Class Schedule">
+        <span class="dock-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        <span class="dock-label">Classes</span>
+        <span class="dock-dot hidden" id="nav-classes-prompt" title="Add your class schedule"></span>
+        <svg class="dock-squiggle" viewBox="0 0 36 8" fill="none" aria-hidden="true"><path d="M2 5 C 8 2, 13 7, 19 4 C 24 2, 29 6, 34 3"/></svg>
+      </button>
+      <button class="dock-item" data-view="lookup" data-tip="Quick Search">
+        <span class="dock-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <span class="dock-label">Search</span>
+        <svg class="dock-squiggle" viewBox="0 0 36 8" fill="none" aria-hidden="true"><path d="M2 5 C 8 2, 13 7, 19 4 C 24 2, 29 6, 34 3"/></svg>
+      </button>
+      <button class="dock-item" data-view="roadmap" data-tip="Subject Roadmap">
+        <span class="dock-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15m4.5-7.5L13 15"/></svg>
+        </span>
+        <span class="dock-label">Roadmap</span>
+        <svg class="dock-squiggle" viewBox="0 0 36 8" fill="none" aria-hidden="true"><path d="M2 5 C 8 2, 13 7, 19 4 C 24 2, 29 6, 34 3"/></svg>
+      </button>
+      <button class="dock-item" data-view="backlog" data-tip="Someday List">
+        <span class="dock-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </span>
+        <span class="dock-label">Someday</span>
+        <span class="dock-badge tabular" id="nav-queue-count">0</span>
+        <svg class="dock-squiggle" viewBox="0 0 36 8" fill="none" aria-hidden="true"><path d="M2 5 C 8 2, 13 7, 19 4 C 24 2, 29 6, 34 3"/></svg>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         HIDDEN-BY-DEFAULT PRESENTER INSPECTOR (Profile Menu or Ctrl+Shift+D)
+         ========================================================= -->
+    <aside id="defense-drawer" class="defense-drawer" aria-label="Optional Presentation Inspector">
+      <div class="defense-head">
+        <div>
+          <div class="defense-eyebrow">Presenter view · Ctrl+Shift+D</div>
+          <h3>Under the hood</h3>
+        </div>
+        <button id="defense-close-btn" class="icon-btn" title="Close" aria-label="Close presenter view">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="defense-tabs">
+        <button class="def-tab active" data-deftab="feed">Activity log</button>
+        <button class="def-tab" data-deftab="heap">Priority tree</button>
+        <button class="def-tab" data-deftab="hash">Lookup map</button>
+      </div>
+      <div class="defense-body">
+        <div id="deftab-feed" class="def-pane active">
+          <div id="defense-log-feed" class="trace-feed"></div>
+        </div>
+        <div id="deftab-heap" class="def-pane">
+          <div id="heap-tree-svg-wrap" class="heap-tree-wrap"></div>
+          <div id="heap-array-bar" class="heap-array-bar"></div>
+        </div>
+        <div id="deftab-hash" class="def-pane">
+          <div id="hash-buckets-list" class="buckets-list"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       EDIT STUDENT PROFILE MODAL
+       ========================================================= -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card surface-panel paper-dot notebook-punched">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow-meta">Student Account</p>
+          <h2 id="profile-modal-title" class="panel-title">Edit profile &amp; avatar</h2>
+        </div>
+        <button id="profile-modal-close" type="button" class="icon-btn" aria-label="Close profile editor">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="edit-profile-form" class="stacked-form">
+        <div class="modal-avatar-banner">
+          <div id="edit-avatar-preview" class="avatar avatar-xl"></div>
+          <div class="modal-avatar-copy">
+            <strong id="edit-preview-name">Student</strong>
+            <span id="edit-preview-id" class="tabular">ID: —</span>
+          </div>
+        </div>
+
+        <div class="profile-section-label">Photo or animal figure</div>
+        <div class="avatar-picker-box">
+          <div class="avatar-mode-tabs" role="tablist" aria-label="Edit avatar source">
+            <button type="button" id="edit-mode-animal" class="avatar-mode-tab active" data-mode="animal">Animal figure</button>
+            <button type="button" id="edit-mode-photo" class="avatar-mode-tab" data-mode="photo">Upload photo</button>
+          </div>
+
+          <div id="edit-animal-panel" class="avatar-animal-panel">
+            <div id="edit-animal-grid" class="animal-grid"></div>
+          </div>
+
+          <div id="edit-photo-panel" class="avatar-photo-panel hidden">
+            <input id="edit-photo-input" type="file" accept="image/*" class="sr-only" />
+            <div class="photo-upload-row">
+              <div id="edit-photo-thumb" class="avatar avatar-md"></div>
+              <div class="photo-upload-meta">
+                <div id="edit-photo-status" class="photo-status-text">Upload a JPG, PNG, or WebP picture.</div>
+                <div class="photo-upload-actions">
+                  <label for="edit-photo-input" class="btn btn-secondary btn-xs">Choose photo</label>
+                  <button type="button" id="edit-photo-clear" class="btn btn-ghost btn-xs hidden">Remove photo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-section-label">Personal info &amp; student number</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-name">Full name <span class="req-mark">*</span></label>
+            <input id="edit-name" type="text" maxlength="50" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-student-number">Student number <span class="req-mark">*</span></label>
+            <input id="edit-student-number" type="text" maxlength="30" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-program">Program / Course</label>
+            <input id="edit-program" type="text" maxlength="60" placeholder="e.g. BS Computer Science" />
+          </div>
+          <div class="form-group">
+            <label for="edit-year">Year level</label>
+            <select id="edit-year">
+              <option value="">Select year level</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+              <option value="5th Year">5th Year</option>
+              <option value="Graduate">Graduate</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-email">Email</label>
+            <input id="edit-email" type="email" maxlength="80" placeholder="student@university.edu" />
+          </div>
+          <div class="form-group">
+            <label for="edit-bio">Study note / motto</label>
+            <input id="edit-bio" type="text" maxlength="80" placeholder="Your semester focus" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="profile-modal-cancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./dsa.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
